@@ -41,3 +41,14 @@ Saharia's Kitchen is a Flutter application that helps users discover meals and r
 
 ```bash
 flutter pub get
+
+## Application Screenshots
+
+### Home Screen
+![Home Screen](screenshots/home.png)
+
+### Search Screen
+![Search Screen](screenshots/search.png)
+
+### Recipe Details
+![Recipe Details](screenshots/recipe_details.png)
