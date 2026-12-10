@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe Explorer'), centerTitle: true),
+      appBar: AppBar(title: const Text('Okay Restaurant'), centerTitle: true),
 
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
