@@ -18,14 +18,14 @@ class AboutScreen extends StatelessWidget {
               // Developer Profile Photo
               CircleAvatar(
                 radius: 75,
-                backgroundImage: const AssetImage('assets/images/sojoy.jpg'),
+                backgroundImage: const AssetImage('assets/images/profile.jpg'),
               ),
 
               const SizedBox(height: 24),
 
               // App Name
               const Text(
-                'Okay Restaurant',
+                "Saharia's Kitchen",
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
 
@@ -33,7 +33,7 @@ class AboutScreen extends StatelessWidget {
 
               // Developer Name
               const Text(
-                'Developer: SOJOY GOLAM MOSTAFA',
+                'Developer: Khan Md Saharia',
                 style: TextStyle(fontSize: 18),
                 textAlign: TextAlign.center,
               ),
@@ -42,7 +42,7 @@ class AboutScreen extends StatelessWidget {
 
               // Student ID
               const Text(
-                'Student ID: 2024591214',
+                'Student ID: 2024991265',
                 style: TextStyle(fontSize: 18),
               ),
 
@@ -58,21 +58,19 @@ class AboutScreen extends StatelessWidget {
 
               // Application Description
               const Text(
-                'Okay Restaurant is a Flutter application '
-                'designed to help users explore delicious meals, '
-                'discover food options, search for dishes, '
-                'and find detailed information about recipes. '
-                'It provides a simple and user-friendly '
-                'experience for food lovers.',
+                "Saharia's Kitchen is a Flutter application "
+                "that helps users discover recipes, search "
+                "for meals, and save their favorite recipes. "
+                "Recipe information is provided by TheMealDB API.",
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16, height: 1.5),
               ),
 
               const SizedBox(height: 20),
 
+              // App Features
               const Divider(),
 
-              // App Features
               const Text(
                 'App Features',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -82,22 +80,22 @@ class AboutScreen extends StatelessWidget {
 
               const ListTile(
                 leading: Icon(Icons.restaurant_menu),
-                title: Text('Explore delicious meals'),
+                title: Text('Browse meal categories'),
               ),
 
               const ListTile(
                 leading: Icon(Icons.search),
-                title: Text('Search food and recipes'),
+                title: Text('Search recipes'),
               ),
 
               const ListTile(
                 leading: Icon(Icons.menu_book),
-                title: Text('View meal details'),
+                title: Text('View recipe details'),
               ),
 
               const ListTile(
                 leading: Icon(Icons.favorite),
-                title: Text('Save favorite meals'),
+                title: Text('Save favorite recipes'),
               ),
             ],
           ),
