@@ -41,6 +41,11 @@ Users can browse food categories, search for recipes, view ingredients and cooki
 - Visual Studio Code
 - Git and GitHub
 
+## Optional Extensions
+
+- Pull-to-refresh on the Home screen.
+- Pull-to-refresh on the Favorites screen.
+
 ## 📱 Application Screenshots
 
 ### Home Screen
