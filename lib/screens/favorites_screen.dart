@@ -49,27 +49,53 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       if (!mounted) return;
 
       setState(() {
-        errorMessage = 'Failed to load favorites.';
+        errorMessage = 'Failed to load favorites. Please try again.';
         isLoading = false;
       });
     }
   }
 
   Future<void> removeFavorite(String mealId) async {
-    await storage.removeFavorite(mealId);
+    try {
+      await storage.removeFavorite(mealId);
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      favoriteMeals.removeWhere((meal) => meal.id == mealId);
-    });
+      setState(() {
+        favoriteMeals.removeWhere((meal) => meal.id == mealId);
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Recipe removed from favorites.'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not remove favorite. Please try again.'),
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Favorites')),
-
+      appBar: AppBar(
+        title: const Text('My Favorites'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            onPressed: loadFavorites,
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Refresh favorites',
+          ),
+        ],
+      ),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : errorMessage != null
@@ -78,6 +104,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(errorMessage!),
+                  const SizedBox(height: 12),
                   ElevatedButton(
                     onPressed: loadFavorites,
                     child: const Text('Retry'),
@@ -86,53 +113,81 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               ),
             )
           : favoriteMeals.isEmpty
-          ? const Center(child: Text('No favorite recipes yet.'))
-          : ListView.builder(
-              padding: const EdgeInsets.all(12),
-              itemCount: favoriteMeals.length,
+          ? const Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.favorite_border, size: 75, color: Colors.grey),
+                  SizedBox(height: 15),
+                  Text(
+                    'No Favorite Recipes Yet!',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Save your favorite recipes to see them here.',
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: loadFavorites,
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(12),
+                itemCount: favoriteMeals.length,
+                itemBuilder: (context, index) {
+                  final meal = favoriteMeals[index];
 
-              itemBuilder: (context, index) {
-                final meal = favoriteMeals[index];
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    elevation: 3,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.all(10),
+                      leading: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.network(
+                          meal.image,
+                          width: 75,
+                          height: 75,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const SizedBox(
+                              width: 75,
+                              height: 75,
+                              child: Icon(Icons.restaurant, size: 35),
+                            );
+                          },
+                        ),
+                      ),
+                      title: Text(
+                        meal.name,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: const Text('View recipe details'),
+                      trailing: IconButton(
+                        icon: const Icon(Icons.favorite, color: Colors.red),
+                        tooltip: 'Remove favorite',
+                        onPressed: () => removeFavorite(meal.id),
+                      ),
+                      onTap: () async {
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                MealDetailScreen(mealId: meal.id),
+                          ),
+                        );
 
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 12),
-
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(10),
-
-                    leading: Image.network(
-                      meal.image,
-                      width: 75,
-                      height: 75,
-                      fit: BoxFit.cover,
-                    ),
-
-                    title: Text(
-                      meal.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-
-                    trailing: IconButton(
-                      icon: const Icon(Icons.favorite, color: Colors.red),
-                      onPressed: () {
-                        removeFavorite(meal.id);
+                        if (mounted) {
+                          loadFavorites();
+                        }
                       },
                     ),
-
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              MealDetailScreen(mealId: meal.id),
-                        ),
-                      );
-
-                      loadFavorites();
-                    },
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
     );
   }
