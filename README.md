@@ -75,11 +75,11 @@ Install dependencies:
 
 ### Home Screen
 
-![Home Screen](screenshots/a1.png)
+![Home Screen](screenshots/home.png)
 
 ### Search Screen
 
-![Search Screen](screenshots/a2.png)
+![Search Screen](screenshots/search.png)
 
 ### Recipe Details
 
