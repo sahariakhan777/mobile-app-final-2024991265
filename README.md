@@ -54,11 +54,60 @@ Internet connection
 Installation Steps
 Clone the repository:
 
+<<<<<<< HEAD
 git clone https://github.com/sahariakhan777/mobile-app-final-2024991265.git
 Open the project folder:
 
 cd mobile-app-final-2024991265
 Install dependencies:
+=======
+## 🛠️ Technologies Used
+
+- Flutter
+- Dart
+- TheMealDB API
+- HTTP
+- SharedPreferences
+- Visual Studio Code
+- Git and GitHub
+
+## 📱 Application Screenshots
+
+### Home Screen
+
+![Home Screen](screenshots/a1.png)
+
+### Search Screen
+
+![Search Screen](screenshots/a2.png)
+
+### Recipe Details
+
+![Recipe Details](screenshots/recipe_details.png)
+
+## 🚀 How to Run the Project
+
+### Requirements
+
+- Flutter SDK
+- Dart SDK
+- Visual Studio Code or Android Studio
+- Internet connection
+
+### Installation Steps
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/aditikhan051/mobile-app-final-2024591264.git
+```
+
+**2. Open the project folder**
+
+```bash
+cd mobile-app-final-2024591264
+```
+>>>>>>> ba26577507f99fc2b6bc010bc3fab9ef6c15e042
 
 flutter pub get
 Run the application in Chrome:
@@ -73,4 +122,8 @@ Kyungsung University
 
 Developed as a Mobile App Design final project.
 
+<<<<<<< HEAD
 Thank you for visiting Saharia's Kitchen!
+=======
+**Thank you for visiting Taste with Aditi!**
+>>>>>>> ba26577507f99fc2b6bc010bc3fab9ef6c15e042
