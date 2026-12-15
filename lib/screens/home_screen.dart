@@ -29,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
       isLoading = true;
       errorMessage = null;
     });
+    //gtftyrt
 
     try {
       final result = await api.fetchCategories();
