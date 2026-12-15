@@ -52,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Taste with Aditi"), centerTitle: true),
+      appBar: AppBar(title: const Text("Saharia's kitchen"), centerTitle: true),
       body: isLoading
           ? const Center(child: CircularProgressIndicator())
           : errorMessage != null
@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ElevatedButton.icon(
                     onPressed: loadCategories,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Try Again'),
+                    label: const Text('Kitchen is offline'),
                   ),
                 ],
               ),
@@ -84,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Welcome to Taste with Aditi!',
+                            'Welcome to Saharia\'s kitchen!',
                             style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),

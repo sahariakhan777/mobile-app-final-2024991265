@@ -6,7 +6,10 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Taste with Aditi'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Saharia\'s kitchen'),
+        centerTitle: true,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -16,13 +19,13 @@ class AboutScreen extends StatelessWidget {
             CircleAvatar(
               radius: 65,
               backgroundColor: Colors.deepOrange.shade100,
-              backgroundImage: const AssetImage('assets/images/aditi.jpg'),
+              backgroundImage: const AssetImage('assets/images/profile.jpg'),
             ),
 
             const SizedBox(height: 18),
 
             const Text(
-              "Taste with Aditi",
+              "saharia's kitchen",
               style: TextStyle(
                 fontSize: 27,
                 fontWeight: FontWeight.bold,
@@ -57,12 +60,12 @@ class AboutScreen extends StatelessWidget {
                     ListTile(
                       leading: Icon(Icons.person, color: Colors.deepOrange),
                       title: Text('Developer'),
-                      subtitle: Text('Khan Aditi'),
+                      subtitle: Text('Khan md saharia'),
                     ),
                     ListTile(
                       leading: Icon(Icons.badge, color: Colors.deepOrange),
                       title: Text('Student ID'),
-                      subtitle: Text('2024591264'),
+                      subtitle: Text('2024991265'),
                     ),
                     ListTile(
                       leading: Icon(Icons.school, color: Colors.deepOrange),
@@ -92,7 +95,7 @@ class AboutScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 12),
                     Text(
-                      "Taste with Aditi is a Flutter recipe application "
+                      "Saharia's kitchen is a Flutter recipe application "
                       "that helps users discover meals, search recipes, "
                       "view cooking instructions, and save their "
                       "favorite recipes. Recipe information is provided "
@@ -149,7 +152,7 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 20),
 
             const Text(
-              "Developed by khan aditi",
+              "Developed by khan md saharia",
               style: TextStyle(fontSize: 14, color: Colors.grey),
             ),
 

@@ -25,7 +25,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Taste with Aditi"),
+        title: const Text("Saharia's kitchen"),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
