@@ -25,7 +25,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Saharia's kitchen"),
+        title: const Text("Saharia's Kitchen"),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
@@ -52,21 +52,16 @@ class _MainScreenState extends State<MainScreen> {
           ),
         ],
       ),
-
       body: screens[selectedIndex],
-
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
-
         onTap: (index) {
           setState(() {
             selectedIndex = index;
           });
         },
-
         selectedItemColor: Colors.deepOrange,
         unselectedItemColor: Colors.grey,
-
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
