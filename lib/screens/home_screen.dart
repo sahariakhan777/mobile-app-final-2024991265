@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ElevatedButton.icon(
                     onPressed: loadCategories,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Kitchen is offline'),
+                    label: const Text('Kitchen is offline.'),
                   ),
                 ],
               ),
